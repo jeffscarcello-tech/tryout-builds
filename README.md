@@ -4,7 +4,8 @@ Builds and source for RosterPulse, Jeff's tryout and camp evaluation app.
 
 - `test/` holds the current test build (`app.json`, `build.txt`). The updater Worker `tryout-updater` checks every 5 minutes and installs it on https://tryouttest.jeffscarcello.workers.dev when `build.txt` changes.
 - `source/` holds all the source. `python3 build.py` writes `dist/app.json` and `dist/build.txt`. Tests are in `source/test/`.
-- There is no live site yet, so there is no `live/` or `pending/` folder. When a live site is added, the live build goes in `live/` and the daily task puts fixes waiting for Jeff's yes in `pending/` (the updater must ignore `pending/`).
+- `live/` holds the live build (https://rosterpulse.shotpulse.app, since Dec 27 2026). The same updater installs it. Builds are copied here only after Jeff's yes to that exact version.
+- `pending/` (made when needed) is for fixes waiting for Jeff's yes. The updater never reads it.
 
 ## Updates
 - `/api/health` on the site says which build is installed (never cached).
